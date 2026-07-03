@@ -7,11 +7,20 @@
  */
 import { Bot } from "grammy";
 import { config } from "./config.js";
-import { LLMClient } from "./llm/client.js";
+import { LLMClient, type Assistant } from "./llm/client.js";
+import { MockLLMClient } from "./llm/mock-client.js";
 import { MemoryStore } from "./memory/store.js";
 
+if (!config.demo && !config.anthropicApiKey) {
+  throw new Error(
+    "Missing ANTHROPIC_API_KEY (or set DEMO=1 to run without a Claude key).",
+  );
+}
+
 const memory = new MemoryStore(config.dbPath);
-const llm = new LLMClient(config.anthropicApiKey, config.model, config.maxTokens);
+const llm: Assistant = config.demo
+  ? new MockLLMClient()
+  : new LLMClient(config.anthropicApiKey, config.model, config.maxTokens);
 const bot = new Bot(config.botToken);
 
 bot.command("start", async (ctx) => {
@@ -60,7 +69,7 @@ bot.on("message:text", async (ctx) => {
 });
 
 console.log(
-  `Starting bot (model=${config.model}, allow-list=${
+  `Starting bot (${config.demo ? "DEMO mode" : `model=${config.model}`}, allow-list=${
     config.allowedUserIds.size ? [...config.allowedUserIds].join(",") : "OPEN"
   })`,
 );

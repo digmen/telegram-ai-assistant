@@ -26,7 +26,12 @@ export interface ReplyResult {
   newTurns: Turn[];
 }
 
-export class LLMClient {
+// Shared shape so bot.ts can hold either the real client or the demo one.
+export interface Assistant {
+  reply(history: Turn[]): Promise<ReplyResult>;
+}
+
+export class LLMClient implements Assistant {
   private client: Anthropic;
 
   constructor(

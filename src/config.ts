@@ -25,7 +25,10 @@ function required(name: string): string {
 
 export const config = {
   botToken: required("TELEGRAM_BOT_TOKEN"),
-  anthropicApiKey: required("ANTHROPIC_API_KEY"),
+  // Demo mode runs the bot with a canned, offline assistant — no Anthropic key
+  // needed. Handy for screenshots or trying the Telegram flow. Set DEMO=1.
+  demo: process.env.DEMO === "1",
+  anthropicApiKey: process.env.ANTHROPIC_API_KEY ?? "",
   model: process.env.MODEL ?? "claude-sonnet-4-6",
   maxTokens: Number(process.env.MAX_TOKENS ?? "1024"),
   historyLimit: Number(process.env.HISTORY_LIMIT ?? "20"),

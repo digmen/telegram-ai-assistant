@@ -76,6 +76,20 @@ npm run dev                 # runs with tsx (no build step), auto-reload
 Get your Telegram ID from [@userinfobot](https://t.me/userinfobot), put it in
 `ALLOWED_USER_IDS` to lock the bot to yourself.
 
+### Try it without an Anthropic key (demo mode)
+
+Only have a Telegram token? Run the bot in **demo mode** — a canned offline
+assistant with no Claude key required. The built-in tools (current time,
+calculator) still run for real, so it's a genuine end-to-end Telegram chat:
+
+```bash
+# .env just needs TELEGRAM_BOT_TOKEN
+DEMO=1 npm run dev
+```
+
+Then message the bot `hi`, `what time is it?`, or `2 * (3 + 4)`. Connect an
+`ANTHROPIC_API_KEY` (and leave `DEMO` unset) for full Claude replies.
+
 For production:
 
 ```bash
