@@ -1,0 +1,24 @@
+{
+  "name": "ai-assistant-bot",
+  "version": "1.0.0",
+  "description": "Telegram AI assistant with memory + tool-calling (Claude), TypeScript port.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/bot.ts",
+    "start": "tsx src/bot.ts",
+    "build": "tsc",
+    "start:prod": "node dist/bot.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^17.2.0",
+    "grammy": "^1.37.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.7.0"
+  }
+}

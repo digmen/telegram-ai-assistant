@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Assistant Telegram Bot (Node/TypeScript)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust User and paths to your server.
+User=botuser
+WorkingDirectory=/opt/ai-mcp-telegram-assistant
+EnvironmentFile=/opt/ai-mcp-telegram-assistant/.env
+# Run the compiled output (npm run build first). For a quick setup you can
+# instead use: ExecStart=/usr/bin/npx tsx src/bot.ts
+ExecStart=/usr/bin/node dist/bot.js
+Restart=always
+RestartSec=5
+# Don't spam-restart on a crash loop.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Install]
+WantedBy=multi-user.target
