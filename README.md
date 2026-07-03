@@ -1,8 +1,22 @@
 # AI Assistant Telegram Bot — Memory + Tool-Calling (Claude, TypeScript)
 
+![Node](https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![grammY](https://img.shields.io/badge/grammY-Telegram-009E60)
+![Claude](https://img.shields.io/badge/Claude-Anthropic-D97757)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 A production-shaped Telegram bot that answers with **conversation memory** and
 **tool-calling** via the Claude API. This is the TypeScript/Node port of the
 Python version — same behaviour, same architecture.
+
+## Demo
+
+<!-- Record a short GIF (e.g. with ScreenToGif / Kap), drop it in docs/demo.gif,
+     and uncomment the line below. A 5–10s clip of a chat + a tool call sells it. -->
+<!-- ![Demo](docs/demo.gif) -->
+
+_A short demo clip will go here._
 
 It ships with the three things clients ask for first:
 
@@ -81,6 +95,10 @@ journalctl -u ai-assistant-bot -f     # live logs
 ## Stack
 
 Node · TypeScript · grammY (Telegram) · Anthropic SDK (Claude, tool use) · SQLite (better-sqlite3) · systemd
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Notes
 

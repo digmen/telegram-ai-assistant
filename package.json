@@ -2,6 +2,7 @@
   "name": "ai-assistant-bot",
   "version": "1.0.0",
   "description": "Telegram AI assistant with memory + tool-calling (Claude), TypeScript port.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/bot.ts",
